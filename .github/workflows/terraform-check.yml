@@ -1,0 +1,41 @@
+name: Terraform Check
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Day1 Check
+        run: |
+          cd day1
+          terraform init
+          terraform validate
+
+      - name: Day2 Check
+        run: |
+          cd day2
+          terraform init
+          terraform validate
+
+      - name: Day3 Check
+        run: |
+          cd day3
+          terraform init
+          terraform validate
+
+      - name: Day4 Check
+        run: |
+          cd day4
+          terraform init
+          terraform validate
